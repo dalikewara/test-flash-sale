@@ -1,0 +1,32 @@
+version: "3.7"
+services:
+  test-flash-sale-go:
+    image: test-flash-sale-go
+    ports:
+      - "8080:8080"
+    build:
+      context: .
+    depends_on:
+      - test-flash-sale-postgres
+    networks:
+      - flash_sale
+    restart: always
+  test-flash-sale-postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: test_flash_sale
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5432:5432"
+    networks:
+      - flash_sale
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+networks:
+  flash_sale:
+
+volumes:
+  postgres_data:
